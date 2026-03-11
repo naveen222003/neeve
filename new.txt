@@ -1,0 +1,119 @@
+new
+Ex no 5 : terraform
+
+sudo dnf update -y
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+sudo dnf install unzip -y
+unzip awscliv2.zip
+sudo ./aws/install
+aws –version
+aws-cli/2.x.x Python/3.x Linux/x86_64
+curl -LO https://releases.hashicorp.com/terraform/1.6.0/terraform_1.6.0_linux_amd64.zip
+sudo dnf install unzip -y   
+unzip terraform_1.6.0_linux_amd64.zip
+sudo mv terraform /usr/local/bin/
+terraform version
+
+aws configure
+
+aws s3 ls
+
+mkdir terraform-demo
+
+
+cd terraform-demo
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_s3_bucket" "demo_bucket" {
+  bucket = "my-terraform-demo-bucket-123456"
+  acl    = "private"
+}
+terraform init
+
+terraform plan
+
+terraform apply
+
+terraform destroy
+
+Ex no 6 : Ansible
+
+sudo dnf install ansible -y
+ansible –version
+/etc/ansible/hosts
+sudo nano /etc/ansible/hosts
+[local] localhost ansible_connection=local
+Save and exit.(ctrl+o ,enter ,Ctrl+x)
+
+Run: 
+ansible all -m ping
+
+Out put:
+
+SUCCESS => {
+"ping": "pong"
+}
+
+Ex no : 7 play book
+
+ansible all -m ping
+ansible all -m command -a "uptime"
+ansible all -m command -a "df -h"
+ansible all -m dnf -a "name=git state=present use_backend=dnf5" --become --askbecome-pass
+
+ansible all -m dnf -a "name=httpd state=present use_backend=dnf5" --become --askbecome-pass
+
+ansible all -m service -a "name=httpd state=started" --become --ask-become-pass
+nano start_httpd.yml
+
+program copy:
+---
+- name: Start Apache Service
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: Start Apache
+      service:
+        name: httpd
+        state: started
+
+Save and exit: CTRL + O, Enter, CTRL + X
+
+ansible-playbook start_httpd.yml --ask-become-pass
+
+systemctl status httpd
+
+ansible all -m service -a "name=httpd state=stopped" --become --ask-become-pass
+
+EX NO: 8 Jenkins
+
+
+sudo dnf update -y
+java -version
+sudo dnf install java-17-openjdk -y
+java -version
+
+sudo wget -O /etc/yum.repos.d/jenkins.repo \ https://pkg.jenkins.io/redhat-stable/jenkins.repo
+
+sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
+
+sudo dnf install jenkins -y
+
+sudo systemctl start Jenkins
+
+sudo systemctl enable Jenkins
+
+sudo systemctl status Jenkins
+
+sudo firewall-cmd --permanent --add-port=8080/tcp sudo firewall-cmd –reload
+http://localhost:8080
+
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+
+
+
+
